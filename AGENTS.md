@@ -4,6 +4,28 @@
 AI가 작업 중 부족한 스킬, 낡은 사용법, 실패하는 절차를 발견하면
 그 자리에서 끝내지 말고 아래 절차로 업데이트를 제안하세요.
 
+## 사용자 PC에 설치를 안내할 때
+
+기계 판독용 요약은 [`llms.txt`](llms.txt), 사람용 전체 절차는
+[`README.md`](README.md)의 "AI용 빠른 시작"을 따르세요.
+
+- 최신 릴리스: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.6
+- 설치 파일: `MusePcControlSetup-Rust-1.0.6.exe`
+  (5,235,386바이트, SHA-256
+  `8fd6b28e7753e53ac3a0e277cfe3572fff7aac645288cdf3fac5653749f4d702`)
+- 설치 파일 실행, SmartScreen/UAC 확인, Tailscale 로그인, 승인 코드
+  확인·승인은 사용자 본인이 합니다. AI가 대신 승인하거나 경고 우회를
+  지시하지 마세요.
+- 설치 후 사용자는 모니터 GUI 1번(Tailscale, 기본) 또는 2번(공개 HTTPS
+  초대+MCP, 보조) 복사문을 AI 채팅에 붙여넣습니다. AI는 복사문 지침대로
+  `pair_request` → 사용자 승인 → `pair_status` → `pair_claim`을 수행하고,
+  토큰은 자격증명 저장소나 mode 600 파일에만 저장합니다.
+- 연결 검증은 `hello`(버전 `rust-1.0.6`) → `ping` → `status` →
+  `observe` 순서입니다.
+- 실패하면 [`TESTER-GUIDE.md`](TESTER-GUIDE.md)와
+  [`SECURITY.md`](SECURITY.md)를 안내하고, 토큰·일회 코드·개인 IP를
+  가린 오류 정보만 받으세요.
+
 ## 먼저 읽을 것
 
 1. [`skills/index.json`](skills/index.json) — 분류, 프로그램, 플랫폼, 버전, 호환 범위, 태그, 공개 범위

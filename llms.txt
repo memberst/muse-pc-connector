@@ -1,0 +1,59 @@
+# Muse PC Control — AI installation guide
+
+Repository: https://github.com/memberst/muse-pc-connector
+License: MIT
+Latest release: v1.0.6
+Release page: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.6
+Installer: https://github.com/memberst/muse-pc-connector/releases/download/v1.0.6/MusePcControlSetup-Rust-1.0.6.exe
+Installer filename: MusePcControlSetup-Rust-1.0.6.exe
+Installer size bytes: 5235386
+Installer SHA-256: 8fd6b28e7753e53ac3a0e277cfe3572fff7aac645288cdf3fac5653749f4d702
+Platform: Windows
+Preferred connection: Tailscale pairing from monitor GUI copy option 1
+Fallback connection: public HTTPS invite link + remote MCP from monitor GUI copy option 2
+
+## Roles
+
+User must personally:
+- download and run the installer
+- decide on SmartScreen warnings and approve UAC prompts
+- install and log in to Tailscale when using option 1
+- choose the installation role (default: hub + client on this PC)
+- copy the connection text from the monitor GUI and paste it to their AI
+- verify the 6-digit pairing code on the PC approval window and approve it
+
+AI may:
+- provide the release link, filename, size, and SHA-256
+- explain each step and check which step the user reached
+- follow the pasted connection text exactly
+- send pair_request, then pair_status, then pair_claim after user approval
+- store the claimed token only in a credential store or mode 600 file
+- verify with hello, ping, status, observe in that order
+
+AI must not:
+- ask for passwords, certificate passwords, API keys, or the real token in chat
+- approve the pairing window on the user's behalf
+- instruct the user to bypass SmartScreen/UAC or ignore a hash mismatch
+- print or log the token or one-time code
+- force automation while the user is physically using mouse or keyboard
+
+## Procedure
+
+1. Give the user the installer link above. If filename, size, or SHA-256 differs, stop.
+2. Note: the installer is not code-signed yet, so SmartScreen or antivirus warnings may appear. The user decides whether to continue.
+3. For option 1, the user installs Tailscale and logs in first.
+4. The user runs the installer and keeps the default role for a single personal PC: hub + client.
+5. After installation, the user opens the monitor GUI and copies option 1 (Tailscale) into their AI chat. Use option 2 (public HTTPS invite + MCP) only if option 1 fails or tailnets differ.
+6. The AI follows the pasted instructions. For Tailscale: pair_request -> user verifies 6-digit code and approves -> pair_status -> pair_claim.
+7. For option 2: call pc_claim on the public HTTPS MCP, or follow the pasted llms.txt instructions with POST /api/claim then /api/command.
+8. Verify: hello (expect agent version rust-1.0.6), ping, status, observe.
+9. Report success briefly. Start with a small task such as observing the screen or opening Notepad.
+
+## References
+
+- Full guide: README.md
+- Tester guide: TESTER-GUIDE.md
+- Security: SECURITY.md
+- Skill index: skills/index.json
+- PC control skill: skills/pc-control/SKILL.md
+- Agent contribution rules: AGENTS.md

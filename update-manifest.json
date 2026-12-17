@@ -1,0 +1,22 @@
+{
+  "version": "1.0.3",
+  "channel": "stable",
+  "released_at": "2026-12-17T13:10:00+09:00",
+  "min_supported_version": "1.0.0",
+  "installer": {
+    "url": "https://github.com/memberst/muse-pc-connector/releases/download/v1.0.3/MusePcControlSetup-1.0.3.exe",
+    "sha256": "193775abe909987e934765ca403fd3b94624e0c10d5e494b471980dd65370d52",
+    "size_bytes": 4850344
+  },
+  "release_notes_url": "https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.3",
+  "signature": {
+    "kind": "authenticode",
+    "required": false,
+    "publisher": ""
+  },
+  "skill": {
+    "name": "pc-control",
+    "version": "1.0.3",
+    "url": "https://github.com/memberst/muse-pc-connector/blob/v1.0.3/skills/pc-control/SKILL.md"
+  }
+}

@@ -1,0 +1,22 @@
+# 비밀·개인 설정
+*.dpapi
+*token*
+*.key
+*.pem
+.env
+distribution-config.json
+
+# 빌드 산출물
+target/
+*.exe
+*.zip
+__pycache__/
+
+# 로컬 스킬: 개인·현장 전용, 공개 저장소 제외
+local-skills/
+*.skill.enc.json
+local-skills-audit.jsonl
+
+# 개인 검증 자료
+verification/
+benchmark-*.json

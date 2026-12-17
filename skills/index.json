@@ -1,0 +1,383 @@
+{
+  "registry_version": 2,
+  "updated_at": "2026-12-17",
+  "search_priority": [
+    "local",
+    "public"
+  ],
+  "categories": [
+    "foundation",
+    "connection",
+    "program",
+    "workflow",
+    "local"
+  ],
+  "skills": [
+    {
+      "name": "network-basics",
+      "description": "LAN·WAN·NAT·포트·DNS·HTTPS·VPN·P2P 연결 구조와 연결 진단 순서를 다룬다.",
+      "category": "foundation",
+      "program": "Network",
+      "platform": [
+        "any"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "플랫폼 중립 개념, 특정 공유기·통신사·VPN 화면 절차 미검증"
+      },
+      "tags": [
+        "network",
+        "lan",
+        "wan",
+        "nat",
+        "dns",
+        "https",
+        "vpn",
+        "tailscale",
+        "funnel",
+        "p2p"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/network-basics/SKILL.md",
+      "dependencies": []
+    },
+    {
+      "name": "os-basics",
+      "description": "파일·프로세스·권한·서비스·자동시작·클립보드·창 관리의 OS 공통 개념을 다룬다.",
+      "category": "foundation",
+      "program": "Operating system",
+      "platform": [
+        "any"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "플랫폼 중립 개념, OS별 명령과 화면 절차는 플랫폼 스킬에서 검증"
+      },
+      "tags": [
+        "os",
+        "file",
+        "process",
+        "permission",
+        "service",
+        "autostart",
+        "clipboard",
+        "window"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/os-basics/SKILL.md",
+      "dependencies": []
+    },
+    {
+      "name": "windows-basics",
+      "description": "Windows 창·파일·클립보드·설정을 안전하게 확인하고 조작하는 기초 절차.",
+      "category": "foundation",
+      "program": "Windows",
+      "platform": [
+        "windows"
+      ],
+      "version": "1.0.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "Windows 10/11 일반 절차, 정확한 빌드별 차이 미검증"
+      },
+      "tags": [
+        "windows",
+        "window",
+        "file",
+        "clipboard",
+        "settings"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/windows-basics/SKILL.md",
+      "dependencies": [
+        "os-basics",
+        "network-basics"
+      ]
+    },
+    {
+      "name": "linux-basics",
+      "description": "Linux 파일·앱·권한·자동시작·클립보드·창 관리를 플랫폼 차이에 맞게 확인한다.",
+      "category": "foundation",
+      "program": "Linux",
+      "platform": [
+        "linux"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 실제 기기와 정확한 배포판 버전에서 미검증"
+      },
+      "tags": [
+        "linux",
+        "os",
+        "foundation"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/linux-basics/SKILL.md",
+      "dependencies": [
+        "os-basics",
+        "network-basics"
+      ]
+    },
+    {
+      "name": "macos-basics",
+      "description": "macOS 파일·앱·권한·자동시작·클립보드·창 관리를 플랫폼 차이에 맞게 확인한다.",
+      "category": "foundation",
+      "program": "macOS",
+      "platform": [
+        "macos"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 실제 기기와 정확한 macOS 버전에서 미검증"
+      },
+      "tags": [
+        "macos",
+        "os",
+        "foundation"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/macos-basics/SKILL.md",
+      "dependencies": [
+        "os-basics",
+        "network-basics"
+      ]
+    },
+    {
+      "name": "android-basics",
+      "description": "Android 파일·앱·권한·백그라운드 제한·클립보드·화면 관리를 플랫폼 차이에 맞게 확인한다.",
+      "category": "foundation",
+      "program": "Android",
+      "platform": [
+        "android"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 실제 기기와 정확한 Android 버전에서 미검증"
+      },
+      "tags": [
+        "android",
+        "os",
+        "foundation",
+        "mobile"
+      ],
+      "visibility": "public",
+      "path": "skills/foundation/android-basics/SKILL.md",
+      "dependencies": [
+        "os-basics",
+        "network-basics"
+      ]
+    },
+    {
+      "name": "pc-control",
+      "description": "Muse PC Control 클라이언트로 사용자 Windows PC에 연결해 화면·입력·파일·터미널을 안전하게 조작한다.",
+      "category": "connection",
+      "program": "Muse PC Control",
+      "platform": [
+        "windows"
+      ],
+      "version": "1.0.3",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [
+          "1.0.3"
+        ],
+        "range": ">=1.0.0 <2.0.0"
+      },
+      "tags": [
+        "windows",
+        "pc-control",
+        "tailscale",
+        "mcp",
+        "connection"
+      ],
+      "visibility": "public",
+      "path": "skills/pc-control/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics"
+      ]
+    },
+    {
+      "name": "excel",
+      "description": "Microsoft Excel 통합문서의 셀·수식·시트·표를 읽고 수정하며 결과를 검증한다.",
+      "category": "program",
+      "program": "Microsoft Excel",
+      "platform": [
+        "windows"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 특정 Excel 빌드 GUI 절차 미검증"
+      },
+      "tags": [
+        "excel",
+        "spreadsheet",
+        "formula",
+        "table"
+      ],
+      "visibility": "public",
+      "path": "skills/excel/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics",
+        "pc-control"
+      ]
+    },
+    {
+      "name": "hangeul",
+      "description": "한글 문서의 구역·페이지 방향·머리말·쪽 번호·표를 편집하고 실제 렌더링을 검증한다.",
+      "category": "program",
+      "program": "Hangeul",
+      "platform": [
+        "windows"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [
+          "한글 2022 구역별 방향·머리말 구조"
+        ],
+        "range": "GUI 입력 절차 일부 미검증"
+      },
+      "tags": [
+        "hangeul",
+        "hwp",
+        "hwpx",
+        "header",
+        "page-number"
+      ],
+      "visibility": "public",
+      "path": "skills/hangeul/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics",
+        "pc-control"
+      ]
+    },
+    {
+      "name": "cad-zwcad",
+      "description": "ZWCAD 도면을 한 장씩 열어 레이어·블록·치수·표제란을 확인하고 결과를 대조한다.",
+      "category": "program",
+      "program": "ZWCAD",
+      "platform": [
+        "windows"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 명령어·메뉴 경로 버전별 미검증"
+      },
+      "tags": [
+        "cad",
+        "zwcad",
+        "dwg",
+        "layer",
+        "block"
+      ],
+      "visibility": "public",
+      "path": "skills/cad-zwcad/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics",
+        "pc-control"
+      ]
+    },
+    {
+      "name": "powerpoint",
+      "description": "Microsoft PowerPoint 발표 자료의 슬라이드 구조·표·도형·발표자 노트를 만들고 실제 화면으로 검증한다.",
+      "category": "program",
+      "program": "Microsoft PowerPoint",
+      "platform": [
+        "windows"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "초기 문서, 특정 PowerPoint 빌드 GUI 절차 미검증"
+      },
+      "tags": [
+        "powerpoint",
+        "presentation",
+        "slides",
+        "table"
+      ],
+      "visibility": "public",
+      "path": "skills/powerpoint/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics",
+        "pc-control"
+      ]
+    },
+    {
+      "name": "construction-report",
+      "description": "공사일보와 현장 보고 문서를 공개 가능한 일반형 양식으로 작성·검토하고 날짜·인원·공정률·첨부를 대조한다.",
+      "category": "workflow",
+      "program": "Construction report",
+      "platform": [
+        "any"
+      ],
+      "version": "0.1.0",
+      "compatible_client_versions": ">=1.0.0 <2.0.0",
+      "program_compatibility": {
+        "verified_versions": [],
+        "range": "공개 가능한 일반형 예시, 특정 현장·시스템 절차는 로컬 스킬로 분리"
+      },
+      "tags": [
+        "construction",
+        "report",
+        "workflow",
+        "daily-report"
+      ],
+      "visibility": "public",
+      "path": "skills/construction-report/SKILL.md",
+      "dependencies": [
+        "network-basics",
+        "os-basics",
+        "windows-basics",
+        "pc-control"
+      ]
+    }
+  ],
+  "workflow_policy": {
+    "fixed_public_taxonomy": false,
+    "default_location": "local-skills",
+    "classification": "per-user, maintained by the user's AI",
+    "public_workflow_skills": "generic examples only"
+  },
+  "local_skill_policy": {
+    "contents": "only local business files, personal paths and sensitive context",
+    "public_skills": "foundation network/OS, connection and program usage, plaintext",
+    "encryption": "body encrypted as .skill.enc.json; Windows DPAPI current-user, other OS keychain/credential store by design",
+    "plaintext_metadata": ["name", "category", "tags", "visibility", "updated_at"],
+    "credentials_in_skill": false,
+    "decrypt": "one needed skill at a time, audit-logged, GUI lock honoured",
+    "search_priority": "local before public"
+  },
+  "program_skill_policy": {
+    "selection_basis": "installed programs detected on the local PC",
+    "detection": "environment or equivalent installed-app/version lookup at connect time",
+    "fetch_only_installed": true,
+    "new_program_without_skill": "search again or propose a new skill"
+  }
+}

@@ -1,0 +1,55 @@
+name: skill-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 비밀정보 검사
+        run: python3 check-secrets.py AGENTS.md CONTRIBUTING.md README.md SECURITY.md skills docs .github
+
+      - name: 스킬 레지스트리와 frontmatter 검사
+        run: |
+          python3 - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          root = Path(".")
+          index = json.loads((root / "skills" / "index.json").read_text(encoding="utf-8"))
+          errors = []
+
+          for skill in index.get("skills", []):
+              for field in ("name", "version", "path", "compatible_client_versions"):
+                  if not skill.get(field):
+                      errors.append(f"index.json: {skill.get('name', '?')} 항목에 {field} 없음")
+              path = root / skill.get("path", "")
+              if not path.is_file():
+                  errors.append(f"등록된 스킬 파일 없음: {path}")
+
+          for skill_md in sorted((root / "skills").rglob("SKILL.md")):
+              if "_template" in skill_md.parts:
+                  continue
+              text = skill_md.read_text(encoding="utf-8")
+              if not text.startswith("---"):
+                  errors.append(f"{skill_md}: frontmatter 없음")
+                  continue
+              frontmatter = text.split("---", 2)[1]
+              for field in ("name:", "description:"):
+                  if field not in frontmatter:
+                      errors.append(f"{skill_md}: frontmatter에 {field} 없음")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("스킬 레지스트리 검사 통과")
+          PY

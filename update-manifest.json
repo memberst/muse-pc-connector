@@ -5,8 +5,8 @@
   "min_supported_version": "1.0.0",
   "installer": {
     "url": "https://github.com/memberst/muse-pc-connector/releases/download/v1.0.5/MusePcControlSetup-Rust-1.0.5.exe",
-    "sha256": "ab74e140252e10e5f62ab0d721f964677f7e11b02c391a20927933d1e8263311",
-    "size_bytes": 5090108
+    "sha256": "e6e95ba6ae17b4a0fd77a1f0b98cbba2fed71313b709f8be9c342ca0f63ff0f6",
+    "size_bytes": 5088011
   },
   "release_notes_url": "https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.5",
   "signature": {

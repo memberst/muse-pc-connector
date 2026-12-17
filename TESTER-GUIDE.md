@@ -10,7 +10,7 @@ Muse PC Control을 설치해 자기 뮤즈와 자기 PC를 연결해 보는 테�
 
 ## 순서
 
-1. [최신 릴리스 v1.0.7](https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.7)에서 `MusePcControlSetup-Rust-1.0.7.exe`를 받아 실행합니다. 파일 크기 5,316,744바이트, SHA-256 `5b45b15188e3cf7647ee0b8e670a60a100a58a1abf229dd66cabb66e8cda8270`와 다르면 실행하지 마세요. 코드 서명이 없어 SmartScreen 경고가 뜰 수 있으며, 계속 실행할지는 본인이 결정합니다.
+1. [최신 릴리스 v1.0.9](https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.9)에서 `MusePcControlSetup-Rust-1.0.9.exe`를 받아 실행합니다. 파일 크기 5,413,499바이트, SHA-256 `b01127f4751257fe84246c42e7b432709ded956bd3f9b0ef2e1dd7ab2d3fe819`와 다르면 실행하지 마세요. 코드 서명이 없어 SmartScreen 경고가 뜰 수 있으며, 계속 실행할지는 본인이 결정합니다.
 2. 역할은 기본값 **이 PC를 허브+클라이언트로 사용**을 고릅니다.
 3. 설치가 끝나면 모니터 GUI를 엽니다.
 4. **1번 Tailscale 연결 정보 복사**를 눌러 자기 뮤즈 채팅에 붙여넣습니다.

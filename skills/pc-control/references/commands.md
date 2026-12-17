@@ -51,12 +51,12 @@
 - `avatar_message`로 커서 아바타 말풍선에 짧은 알림을 띄웁니다(`text`, `priority=info|status|warning`, `ttl_seconds`, `replace`, `clear`). 입력 원문·비밀번호·민감 정보는 넣지 마세요. 사용자 입력 중에는 아바타와 말풍선이 모두 숨습니다. 답이 필요한 질문·승인은 말풍선만으로 처리하지 마세요.
 - 사용법을 차례로 알려줄 때는 `guide_start`(title, steps[{text, target_label, automation_id, rect, advance_on}])로 안내 모드를 시작하고 `guide_next`/`guide_skip`/`guide_back`/`guide_stop`으로 진행합니다. 안내 모드는 자동 조작하지 않습니다.
 
-## 연결 진단·앱 어댑터·표시 모드 (1.0.7부터)
+## 연결 진단·앱 어댑터·상시 궤적/제스처 (1.0.9)
 
 - 모니터 GUI에서 연결 단계와 진단을 확인하고, 코드/링크 재발급·복구를 할 수 있습니다. CLI는 `--diagnose`, `--recover-connection`, `--maintenance`입니다. 진단 결과에는 토큰·페어링 코드 값이 들어 있지 않습니다.
 - `adapter_status`: 앱 어댑터 켜짐 상태. 전부 기본 꺼짐이며 사용자가 모니터 GUI에서 켠 것만 동작합니다.
 - `app_adapter`: `adapter=chrome|excel|hangeul|cad`, `action=...`. Chrome은 로컬 CDP(`status`/`tabs`/`query`/`text`/`click`/`set_value`, 비밀번호 필드 거부), 엑셀은 `read_cell`/`read_range`/`write_cell`/`write_range`, 한글은 `read_text`/`insert_text`, CAD는 `status`/`call_tool`(허용 목록 도구만)입니다. 쓰기 작업은 control 세션이 필요하고 사용자가 입력 중이면 차단됩니다.
 - UIA 이벤트 무효화는 기본 꺼져 있습니다. 켜면 구조 변경 시 요소 인덱스를 버리고 다시 검증합니다. `element_search_status`의 `uia_events`로 수신·무효화 횟수를 봅니다.
-- 음성+영역 표시: `mark_start`(shape=rect|ellipse|underline|freeform, prompt, transcript) → 사용자가 표시 → `mark_submit`(rect 또는 points, transcript, 선택 adapter_context 읽기 전용) → crop+좌표+UIA/OCR/DOM/COM 문맥 묶음을 받습니다. 한 번만 캡처할 때는 `mark_capture`를 씁니다.
-- 표시 중과 제출 후 승인 대기 중에는 합성 조작이 `mark_mode_active`로 차단됩니다. 수정 계획을 미리보기로 제시하고 사용자가 승인하면 `mark_release`(decision=approved|guide|cancelled)를 호출한 뒤 실행하거나 안내 모드로 진행하세요. 다시 표시하려면 `mark_redo`, 취소는 `mark_cancel`입니다.
-- 민감 요소는 값 가림과 픽셀 마스킹이 기본입니다. 화면 대부분을 덮는 영역은 `confirm_large_region=true`가 필요합니다.
+- 표시/대화 오버레이·단축키 UI는 1.0.9에서 제거됐습니다(`mark_start`/`pc_chat_*` 등은 미구현 응답). 말풍선·아바타·활동 배너는 유지됩니다.
+- 상시 마우스 궤적: 에이전트가 백그라운드에서 커서 좌표+버튼+QPC/unix_ms+속도를 메모리 링버퍼(기본 16ms·8192점, `cursor_trajectory_*` 설정)에 기록합니다. `cursor_trajectory_wait(since_seq, timeout_ms, limit)` long-poll로 새 점을, 과거 `since_seq`나 `since_unix_ms`/`until_unix_ms` 시간 구간으로 이미 쌓인 구간을 꺼낼 수 있습니다(폴링 시작 전에 그린 원도 복원 가능). 디스크 저장·감사 로그 좌표 기록 없음. 구 이름 `mark_trajectory_wait`도 별칭으로 동작합니다.
+- 닫힌 제스처 스냅샷: 원/사각형을 한 바퀴(누적 스윕 기본 320도 이상) 그리면 bbox crop+중심+모양 추정+신뢰도+창 맥락(전경/중심 창 제목·프로세스·rect, 화면/모니터, surface)이 자동 기록되고, 두 바퀴(660도 이상)는 `tier=strong`으로 즉시 기록됩니다. `gesture_snapshots(since_id, limit, include_image)` 조회, `cursor_gesture_wait(since_id, timeout_ms)` long-poll. 스냅샷은 메모리 전용(기본 TTL 1시간·최대 20개, `cursor_gesture_*` 설정), 비밀번호 요소는 crop에서 검게 마스킹, 감사 로그에는 모양/등급/surface만 남습니다. 작업표시줄 영역 제스처는 기본 신뢰도 절반(`cursor_gesture_taskbar_policy`로 record/exclude 변경 가능).

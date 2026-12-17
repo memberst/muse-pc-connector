@@ -1,14 +1,14 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.9",
   "channel": "stable",
-  "released_at": "2026-12-17T18:46:00+09:00",
+  "released_at": "2026-12-17T23:20:00+09:00",
   "min_supported_version": "1.0.0",
   "installer": {
-    "url": "https://github.com/memberst/muse-pc-connector/releases/download/v1.0.7/MusePcControlSetup-Rust-1.0.7.exe",
-    "sha256": "5b45b15188e3cf7647ee0b8e670a60a100a58a1abf229dd66cabb66e8cda8270",
-    "size_bytes": 5316744
+    "url": "https://github.com/memberst/muse-pc-connector/releases/download/v1.0.9/MusePcControlSetup-Rust-1.0.9.exe",
+    "sha256": "b01127f4751257fe84246c42e7b432709ded956bd3f9b0ef2e1dd7ab2d3fe819",
+    "size_bytes": 5413499
   },
-  "release_notes_url": "https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.7",
+  "release_notes_url": "https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.9",
   "signature": {
     "kind": "authenticode",
     "required": false,
@@ -16,7 +16,7 @@
   },
   "skill": {
     "name": "pc-control",
-    "version": "1.0.7",
+    "version": "1.0.9",
     "url": "https://github.com/memberst/muse-pc-connector/blob/main/skills/pc-control/SKILL.md"
   }
 }

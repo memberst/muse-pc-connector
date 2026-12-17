@@ -3,7 +3,7 @@
 사용자의 Windows PC에 설치해, 자기 뮤즈가 화면 확인·클릭·입력·파일 전송·터미널 작업을 안전 게이트 안에서 수행할 수 있게 하는 클라이언트입니다.
 
 - 저장소: https://github.com/memberst/muse-pc-connector
-- 최신 릴리스: [v1.0.7](https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.7)
+- 최신 릴리스: [v1.0.9](https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.9)
 - 라이선스: [MIT](LICENSE)
 - 상태: 주변 사용자 테스트 단계
 
@@ -13,10 +13,10 @@
 
 ### 1. 설치 파일 받기 (사용자)
 
-- 직접 다운로드: [MusePcControlSetup-Rust-1.0.7.exe](https://github.com/memberst/muse-pc-connector/releases/download/v1.0.7/MusePcControlSetup-Rust-1.0.7.exe)
-- 릴리스 페이지: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.7
-- 파일 크기: `5,316,744`바이트
-- SHA-256: `5b45b15188e3cf7647ee0b8e670a60a100a58a1abf229dd66cabb66e8cda8270`
+- 직접 다운로드: [MusePcControlSetup-Rust-1.0.9.exe](https://github.com/memberst/muse-pc-connector/releases/download/v1.0.9/MusePcControlSetup-Rust-1.0.9.exe)
+- 릴리스 페이지: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.9
+- 파일 크기: `5,413,499`바이트
+- SHA-256: `b01127f4751257fe84246c42e7b432709ded956bd3f9b0ef2e1dd7ab2d3fe819`
 
 다운로드한 파일명·크기·해시가 위 값과 다르면 실행하지 말고 중단하세요. 현재 설치 파일에는 코드 서명이 없어 Windows SmartScreen이나 백신 경고가 뜰 수 있습니다. 경고 화면의 파일명이 위와 같은지 확인한 뒤, 계속 실행할지는 사용자가 직접 결정해야 합니다. AI가 경고를 우회하라고 지시하지 마세요.
 
@@ -30,7 +30,7 @@ Tailscale 계정 로그인, 테일넷 승인, 관리자 권한(UAC) 확인은 �
 
 ### 3. 설치 (사용자)
 
-1. `MusePcControlSetup-Rust-1.0.7.exe`를 실행합니다.
+1. `MusePcControlSetup-Rust-1.0.9.exe`를 실행합니다.
 2. 설치 첫 화면에서 역할을 고릅니다.
    - **이 PC를 허브+클라이언트로 사용** (개인 PC 1대, 기본값)
    - 기존 허브에 클라이언트로 연결
@@ -68,7 +68,7 @@ AI는 붙여넣은 복사문의 지침을 따릅니다.
 
 페어링 직후 아래 순서로 확인하고, 결과를 사용자에게 짧게 보고하세요.
 
-1. `hello` — 에이전트 버전이 `rust-1.0.7`인지 확인
+1. `hello` — 에이전트 버전이 `rust-1.0.9`인지 확인
 2. `ping` — 왕복 응답 확인
 3. `status` — 권한, 사용자 입력 상태, `element_search`/`guide` 상태 확인
 4. `observe` — 현재 창과 요소가 읽히는지 확인 (기본은 이미지 없이 텍스트 우선)
@@ -123,6 +123,11 @@ AI는 붙여넣은 복사문의 지침을 따릅니다.
 - 에이전트·모니터·설치 파일·스킬 호환표의 버전을 함께 올립니다.
 
 릴리스 절차는 [`RELEASING.md`](RELEASING.md), 자동 업데이트 매니페스트 형식은 [`UPDATE-MANIFEST.md`](UPDATE-MANIFEST.md)를 보세요.
+
+## 1.0.9 (2026-12-17)
+
+- 표시/대화 오버레이·단축키 UI 제거, 마우스 궤적 상시 수집(메모리 전용)과 원/사각형 제스처 스냅샷 자동 기록을 추가했습니다.
+- 1.0.8의 경량 `cursor`/`cursor_context` 조회와 궤적 전송 속도 개선이 포함됩니다.
 
 ## 1.0.7 (2026-12-17)
 

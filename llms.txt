@@ -2,12 +2,12 @@
 
 Repository: https://github.com/memberst/muse-pc-connector
 License: MIT
-Latest release: v1.0.7
-Release page: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.7
-Installer: https://github.com/memberst/muse-pc-connector/releases/download/v1.0.7/MusePcControlSetup-Rust-1.0.7.exe
-Installer filename: MusePcControlSetup-Rust-1.0.7.exe
+Latest release: v1.0.9
+Release page: https://github.com/memberst/muse-pc-connector/releases/tag/v1.0.9
+Installer: https://github.com/memberst/muse-pc-connector/releases/download/v1.0.9/MusePcControlSetup-Rust-1.0.9.exe
+Installer filename: MusePcControlSetup-Rust-1.0.9.exe
 Installer size bytes: 5316744
-Installer SHA-256: 5b45b15188e3cf7647ee0b8e670a60a100a58a1abf229dd66cabb66e8cda8270
+Installer SHA-256: b01127f4751257fe84246c42e7b432709ded956bd3f9b0ef2e1dd7ab2d3fe819
 Platform: Windows
 Preferred connection: Tailscale pairing from monitor GUI copy option 1
 Fallback connection: public HTTPS invite link + remote MCP from monitor GUI copy option 2
@@ -46,7 +46,7 @@ AI must not:
 5. After installation, the user opens the monitor GUI and copies option 1 (Tailscale) into their AI chat. Use option 2 (public HTTPS invite + MCP) only if option 1 fails or tailnets differ.
 6. The AI follows the pasted instructions. For Tailscale: pair_request -> user verifies 6-digit code and approves -> pair_status -> pair_claim.
 7. For option 2: call pc_claim on the public HTTPS MCP, or follow the pasted llms.txt instructions with POST /api/claim then /api/command.
-8. Verify: hello (expect agent version rust-1.0.7), ping, status, observe.
+8. Verify: hello (expect agent version rust-1.0.9), ping, status, observe.
 9. Report success briefly. Start with a small task such as observing the screen or opening Notepad.
 
 ## References

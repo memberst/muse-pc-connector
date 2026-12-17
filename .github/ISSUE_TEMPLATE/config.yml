@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 기여 안내
+    url: https://github.com/memberst/muse-pc-connector/blob/main/CONTRIBUTING.md
+    about: 스킬 수정·추가 절차와 필수 증거를 확인하세요.
+  - name: AI 에이전트 안내
+    url: https://github.com/memberst/muse-pc-connector/blob/main/AGENTS.md
+    about: AI가 부족한 스킬을 발견했을 때 제안하는 방법입니다.

@@ -9,7 +9,7 @@ visibility: public
 
 # Muse PC Control 스킬
 
-버전 1.0.5 · 클라이언트 1.0.0 이상 2.0.0 미만 호환
+버전 1.0.6 · 클라이언트 1.0.0 이상 2.0.0 미만 호환
 
 ## 연결 방법 고르기
 
@@ -25,7 +25,7 @@ visibility: public
 1. 연결 후 `hello` → `ping` → `status`로 버전·권한·사용자 입력 상태를 확인합니다.
 2. 화면은 `observe`로 UI 요소·OCR을 먼저 읽고, 필요할 때만 프레임 이미지를 봅니다.
 3. 행동은 요소 번호나 라벨을 우선하고, 좌표 클릭은 마지막 수단으로 씁니다.
-4. 행동 뒤에는 검증 영수증이나 UI 변화로 결과를 확인합니다.
+4. 행동 뒤에는 검증 영수증이나 UI 변화로 결과를 확인합니다. 응답의 `task_id`/`task_state`/`failure_class`/`timings_ms`로 작업 상태와 실패 원인을 확인하고, 중단된 sequence는 같은 `task_id`로 재개합니다(완료 단계는 중복 실행되지 않습니다).
 5. 오래된 관찰 ID는 거부되므로, 화면이 바뀌면 다시 `observe`합니다.
 
 명령 상세는 [references/commands.md](references/commands.md), 안전 규칙은 [references/safety.md](references/safety.md), 버전 호환은 [references/compatibility.md](references/compatibility.md)를 보세요.

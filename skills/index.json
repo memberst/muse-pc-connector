@@ -186,11 +186,11 @@
       "platform": [
         "windows"
       ],
-      "version": "1.0.5",
+      "version": "1.0.7",
       "compatible_client_versions": ">=1.0.0 <2.0.0",
       "program_compatibility": {
         "verified_versions": [
-          "1.0.5"
+          "1.0.7"
         ],
         "range": ">=1.0.0 <2.0.0"
       },

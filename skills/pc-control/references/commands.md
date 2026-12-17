@@ -50,3 +50,13 @@
 - 성공한 라벨 행동에 `skill_id`를 주면 선택자 경로가 로컬에 쌓입니다. `record_skill_path`로 명시 기록하고 `replay_skill`로 단계별 검증하며 재생합니다. 실패하면 `fallback_required=true`가 오니 일반 찾기로 복귀하세요. 입력값은 캐시에 저장되지 않습니다.
 - `avatar_message`로 커서 아바타 말풍선에 짧은 알림을 띄웁니다(`text`, `priority=info|status|warning`, `ttl_seconds`, `replace`, `clear`). 입력 원문·비밀번호·민감 정보는 넣지 마세요. 사용자 입력 중에는 아바타와 말풍선이 모두 숨습니다. 답이 필요한 질문·승인은 말풍선만으로 처리하지 마세요.
 - 사용법을 차례로 알려줄 때는 `guide_start`(title, steps[{text, target_label, automation_id, rect, advance_on}])로 안내 모드를 시작하고 `guide_next`/`guide_skip`/`guide_back`/`guide_stop`으로 진행합니다. 안내 모드는 자동 조작하지 않습니다.
+
+## 연결 진단·앱 어댑터·표시 모드 (1.0.7부터)
+
+- 모니터 GUI에서 연결 단계와 진단을 확인하고, 코드/링크 재발급·복구를 할 수 있습니다. CLI는 `--diagnose`, `--recover-connection`, `--maintenance`입니다. 진단 결과에는 토큰·페어링 코드 값이 들어 있지 않습니다.
+- `adapter_status`: 앱 어댑터 켜짐 상태. 전부 기본 꺼짐이며 사용자가 모니터 GUI에서 켠 것만 동작합니다.
+- `app_adapter`: `adapter=chrome|excel|hangeul|cad`, `action=...`. Chrome은 로컬 CDP(`status`/`tabs`/`query`/`text`/`click`/`set_value`, 비밀번호 필드 거부), 엑셀은 `read_cell`/`read_range`/`write_cell`/`write_range`, 한글은 `read_text`/`insert_text`, CAD는 `status`/`call_tool`(허용 목록 도구만)입니다. 쓰기 작업은 control 세션이 필요하고 사용자가 입력 중이면 차단됩니다.
+- UIA 이벤트 무효화는 기본 꺼져 있습니다. 켜면 구조 변경 시 요소 인덱스를 버리고 다시 검증합니다. `element_search_status`의 `uia_events`로 수신·무효화 횟수를 봅니다.
+- 음성+영역 표시: `mark_start`(shape=rect|ellipse|underline|freeform, prompt, transcript) → 사용자가 표시 → `mark_submit`(rect 또는 points, transcript, 선택 adapter_context 읽기 전용) → crop+좌표+UIA/OCR/DOM/COM 문맥 묶음을 받습니다. 한 번만 캡처할 때는 `mark_capture`를 씁니다.
+- 표시 중과 제출 후 승인 대기 중에는 합성 조작이 `mark_mode_active`로 차단됩니다. 수정 계획을 미리보기로 제시하고 사용자가 승인하면 `mark_release`(decision=approved|guide|cancelled)를 호출한 뒤 실행하거나 안내 모드로 진행하세요. 다시 표시하려면 `mark_redo`, 취소는 `mark_cancel`입니다.
+- 민감 요소는 값 가림과 픽셀 마스킹이 기본입니다. 화면 대부분을 덮는 영역은 `confirm_large_region=true`가 필요합니다.

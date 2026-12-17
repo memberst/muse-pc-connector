@@ -1,5 +1,21 @@
 # Muse PC Control 변경 기록
 
+## Rust 1.0.7 (2026-12-17)
+
+- 연결 경험·신뢰성: 설치 첫 화면 기존 설치/Tailscale 온라인 자동 감지와 추천·SmartScreen 안내, 정책 프리셋(관찰만/일반 조작/개발자), 설치 완료 후 Tailscale 페어링 창 자동 개방(허브만 제외), 모니터 GUI 연결 단계 1~4·진단/복구 버튼, `--diagnose`/`--recover-connection`/`--maintenance` CLI, GUI가 꺼져 있어도 도는 유지보수 예약 작업(헬스 자가복구·백그라운드 업데이트, 사용자 입력/작업 중 연기), 진단 문제 코드와 복구 안내(토큰·코드 값 미포함)
+- 앱 어댑터(전부 기본 끔, 모니터 GUI 토글): Chrome DOM은 사용자가 `--remote-debugging-port`로 직접 실행한 로컬 CDP만 사용(탭/query/text/click/set_value, 비밀번호 값 가림·쓰기 거부), 엑셀·한글 COM 고정 작업(읽기/쓰기 후 검증), CAD 브릿지 상태 조회와 허용 목록 도구만 위임(로컬/Tailscale HTTP). 쓰기는 control 세션+사용자 입력 충돌 게이트 필수, 감사 로그에 입력값·문서 본문 미기록
+- UIA 이벤트(기본 끔): 구조 변경·창 열림/닫힘·포커스 구독(속성 변경은 node 실기에서 힙 충돌이 확인돼 제외)으로 요소 인덱스 무효화, 이벤트 종류만 수집(이름·값 미수집), GUI 토글 즉시 반영, element_search 상태에 수신·무효화 계측
+- 음성+영역 표시 최소 API(기본 끔): mark_start/status/submit/capture/cancel/redo/release. 사각형·동그라미·밑줄·자유곡선 좌표를 받아 crop(표시 윤곽 그려짐)+좌표+UIA/OCR 문맥+읽기 전용 DOM/COM/CAD 문맥+음성 전사를 한 묶음으로 반환. 표시·승인 대기 중 합성 조작 차단, 제출 자체는 사용자 입력이라 충돌 게이트 예외, 민감 요소 값 가림+픽셀 마스킹, 큰 영역 확인 가드, 감사 로그에 전사·본문 미기록. 단축키 오버레이와 말풍선 버튼 진입은 후속(VOICE_MARKING_DESIGN.md)
+- 코드 서명은 구매하지 않음. 선택지와 SmartScreen 현실은 CODE_SIGNING_OPTIONS.md에 문서화
+
+## Rust 1.0.6 (2026-12-17)
+
+- 큰 창 찾기: 창별 요소 인덱스(요소별 TTL·변경 rect 무효화·클릭 직전 point UIA 검증), 예측 프리페치(사용자 입력 중 미시작·동시 1개·간격/요소 상한 설정), 선택자 경주(인덱스→targeted 기본, OCR 병렬은 기본 끔·요청 시 opt-in, DOM/COM은 unavailable 진단만), 앱별 UI 지도(프로세스·버전 지문·창 크기·DPI별 로컬 저장, 검증 실패 시 폐기), 의미 압축(opt-in, 기본 전체 응답 호환), 스킬 재생 캐시(skill_id 경로 기록·단계별 검증 재생·실패 시 일반 찾기 복귀, 입력값 미저장)
+- 계측·설정: element_search_status/search_metrics, hello/status element_search, 모드별 성공률·stale·바이트·p50/p95, 단계별 환경변수/CLI 플래그
+- 아바타 말풍선: 원형 아이콘만 유지하고 정적 이름표 제거, 행동 상태·명시 메시지·안내 단계를 말풍선으로 표시, avatar_message 우선순위/TTL/민감 패턴 거부, 사용자 입력·충돌 일시정지 시 아이콘·말풍선 동시 숨김, 가장자리 반전, 캡처 제외·클릭 통과 유지, 모니터 GUI 설정 추가
+- 안내 모드: guide_start/next/skip/back/stop/status, 단계별 말풍선·대상 강조 테두리·전경 변경 자동 진행, 자동 조작과 분리(auto_action=false)
+- node CAD 창 읽기 전용 측정: 내부 targeted p50 8.44ms, 인덱스 p50 0.03ms, UI 지도 p50 0.02ms, OCR 경주 p50 750.16ms·성공 0/2라 기본 끔 유지, stale 0. 의미 압축도 작은 창에서 이득이 없어 opt-in 유지
+
 ## Rust 1.0.5 (2026-12-17)
 
 - 이미지 파이프라인: frame mode=auto/full/keyframe/delta/crop/window/dialog/annotated, image 계측 메타데이터(kind/바이트/해상도/변경 rect·비율/keyframe_id/crop 좌표 변환/시간), DXGI 무변경 시 캡처 생략, 작은 변경은 클러스터 crop만, 적응형 축소/확대(max_dimension/target_width/scale), 요소 번호 오버레이 annotated crop

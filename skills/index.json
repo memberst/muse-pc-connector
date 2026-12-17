@@ -186,11 +186,11 @@
       "platform": [
         "windows"
       ],
-      "version": "1.0.4",
+      "version": "1.0.5",
       "compatible_client_versions": ">=1.0.0 <2.0.0",
       "program_compatibility": {
         "verified_versions": [
-          "1.0.4"
+          "1.0.5"
         ],
         "range": ">=1.0.0 <2.0.0"
       },
@@ -369,7 +369,13 @@
     "contents": "only local business files, personal paths and sensitive context",
     "public_skills": "foundation network/OS, connection and program usage, plaintext",
     "encryption": "body encrypted as .skill.enc.json; Windows DPAPI current-user, other OS keychain/credential store by design",
-    "plaintext_metadata": ["name", "category", "tags", "visibility", "updated_at"],
+    "plaintext_metadata": [
+      "name",
+      "category",
+      "tags",
+      "visibility",
+      "updated_at"
+    ],
     "credentials_in_skill": false,
     "decrypt": "one needed skill at a time, audit-logged, GUI lock honoured",
     "search_priority": "local before public"

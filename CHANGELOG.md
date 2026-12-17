@@ -1,5 +1,21 @@
 # Muse PC Control 변경 기록
 
+## Rust 1.0.5 (2026-12-17)
+
+- 이미지 파이프라인: frame mode=auto/full/keyframe/delta/crop/window/dialog/annotated, image 계측 메타데이터(kind/바이트/해상도/변경 rect·비율/keyframe_id/crop 좌표 변환/시간), DXGI 무변경 시 캡처 생략, 작은 변경은 클러스터 crop만, 적응형 축소/확대(max_dimension/target_width/scale), 요소 번호 오버레이 annotated crop
+- observe 기본 이미지 없음(텍스트 우선), include_image/image_mode로만 이미지 첨부, window_snap 호환 복원
+- 관찰 캐시: 픽셀 무변경 시 UIA 스냅샷 생략, 변경 rect와 겹치지 않는 요소 재사용, 비밀번호·OCR 텍스트·값 캐시 금지, TTL/크기 설정값 분리
+- 이미지 응답마다 `scope_class`(none/small/medium/large)와 `scope_area_ratio`를 붙이고, `status`/`hello`의 `image_pipeline.scope_metrics`에 누적 개수·비중·평균 바이트·평균 응답 시간·평균 면적 비율을 집계한다. 분류 임계값은 `--image-scope-small-ratio`(기본 0.10)/`--image-scope-large-ratio`(기본 0.35) 설정값이다.
+- 아래 작업 기록·이벤트 버스·상태머신 배치 포함
+
+### 작업 기록·이벤트 버스·상태머신
+
+- 작업 기록 표준화: session/sequence/reflex/단일 행동에 `task_id`, 목표 최소 라벨+해시, 상태 전이(idle/listening/planning/acting/verifying/done/paused_by_user/paused_for_safety/blocked_needs_judgment/cancelled), 행동별 관찰/판단대기/실행/검증 시간 분리 계측, 실패 분류(target-not-found/foreground-changed/user-interrupted/ambiguous/unsafe/timeout/unverified)를 응답과 감사 로그에 구조화. 화면 원본·입력 원문·비밀번호 기록 금지(라벨 마스킹+해시만), 세션 감사 로그도 작업명 원문 대신 해시만 기록
+- 로컬 의미 이벤트 버스: foreground_changed/dialog_appeared/user_input_started/pixel_region_changed/element_enabled/task_deadline_near/task_state_changed를 정규화해 상한·병합·만료가 설정값인 큐에 모음. 전경/사용자 입력은 하트비트 폴링 엣지 감지, 픽셀은 기존 DXGI 소비 경로에서만 발행(백그라운드 폴러 없음). voice_barge_in은 종류만 예약
+- sequence/reflex 상태머신 실행기 편입: 단계 사이 사용자 입력 시 paused_by_user, 같은 task_id 재개 시 완료 단계 중복 실행 방지(단계 원장), 전경 변경·unsafe는 paused_for_safety, 모호함은 blocked_needs_judgment
+- 새 조회 명령 task_status/events만 추가, 기존 응답 필드는 추가만(하위호환). status의 reflex_armed 실제 개수 표시
+- 한계: 폴링 기반 감지(UIA 상주 구독은 로드맵 3단계), GUI 설정 화면 없음(설정 파일/CLI만), 오버레이 주석은 다음 배치
+
 ## Rust 1.0.4 (2026-12-17)
 
 - 이름/AutomationId 찾기와 wait_label에 Windows UI Automation 조건 검색(targeted FindAll)을 우선 적용하고, 실패·모호·부분 일치·OCR 필요 시 기존 스냅샷으로 폴백. find/wait_label/action 응답에 search_mode 표시

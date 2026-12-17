@@ -3,7 +3,8 @@
 ## 화면
 
 - `observe`: UI 요소, OCR 텍스트, 관찰 ID, 요소 번호를 한 번에 받습니다. 이미지보다 먼저 씁니다.
-- `frame`: 변경 타일 JPEG를 받습니다. 캔버스 화면(CAD·문서 배치) 판단에 씁니다.
+- `frame`: 이미지 지각. 기본(legacy)은 변경 클러스터 JPEG입니다. `mode=auto`를 쓰면 키프레임/delta crop/no-change를 자동 선택하고, `mode=crop`(`region`), `mode=window`, `mode=dialog`, `mode=annotated`(요소 번호 오버레이)도 됩니다. 응답 `image`에 kind/바이트/해상도/변경 rect/변경 비율/keyframe_id/crop 좌표 변환/시간과 `scope_class`(none/small/medium/large), `scope_area_ratio`, 누적 `scope_metrics`가 들어갑니다. `status`의 `image_pipeline.scope_metrics`로 큰 창/작은 영역 비중을 확인할 수 있습니다. 전체 화면을 반복해서 받지 말고 auto나 crop을 먼저 쓰세요.
+- `observe`는 기본 이미지 없음입니다. 필요할 때만 `include_image=true` 또는 `image_mode=auto|crop|window|dialog|annotated`를 주세요. `use_cache=true`면 픽셀 무변경 시 UIA 재조회를 건너뛰고 `observation_cache`로 hit 여부를 알려줍니다(비밀번호·OCR 텍스트·값은 캐시하지 않음).
 - `find`, `wait_label`, `extract`, `dialog_state`: 라벨 검색과 대기, 구조 추출. 이름/AutomationId 정확 검색은 targeted UIA를 먼저 쓰고 `search_mode`로 경로를 알려줍니다.
 - 관찰은 30초 뒤 만료됩니다. 오래된 관찰 ID로 행동하면 거부됩니다.
 

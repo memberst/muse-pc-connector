@@ -44,6 +44,12 @@
 
 릴리스 절차는 [`RELEASING.md`](RELEASING.md), 자동 업데이트 매니페스트 형식은 [`UPDATE-MANIFEST.md`](UPDATE-MANIFEST.md)를 보세요.
 
+## 1.0.5 (2026-12-17)
+
+- 작업 기록·의미 이벤트 버스·상태머신: `task_id`, 상태 전이, 행동 시간 분리, 실패 분류, `task_status`/`events`, sequence 중단 후 완료 단계 중복 실행 방지.
+- 이미지 지각 파이프라인: `frame mode=auto`의 keyframe/delta/no-change 자동 선택, crop/window/dialog/annotated, observe 텍스트 우선, 관찰 캐시.
+- 이미지 scope 계측: 응답마다 `scope_class`와 `scope_area_ratio`, 상태에 누적 비중·평균 바이트·평균 응답 시간 집계.
+
 ## 1.0.4 (2026-12-17)
 
 - 이름/AutomationId 찾기와 `wait_label`이 전체 UI 스냅샷보다 targeted UI Automation 조건 검색을 먼저 사용합니다. 실패하거나 모호하면 기존 스냅샷으로 폴백합니다.

@@ -43,3 +43,11 @@
 - 에이전트·모니터·설치 파일·스킬 호환표의 버전을 함께 올립니다.
 
 릴리스 절차는 [`RELEASING.md`](RELEASING.md), 자동 업데이트 매니페스트 형식은 [`UPDATE-MANIFEST.md`](UPDATE-MANIFEST.md)를 보세요.
+
+## 1.0.4 (2026-12-17)
+
+- 이름/AutomationId 찾기와 `wait_label`이 전체 UI 스냅샷보다 targeted UI Automation 조건 검색을 먼저 사용합니다. 실패하거나 모호하면 기존 스냅샷으로 폴백합니다.
+- 행동 직전 전경 창 가드(`expected_foreground_title` 등)로 창이 바뀐 경우 입력을 보내지 않고 오류를 반환합니다.
+- 파일 대화상자에서 파일 이름 Edit(1148)와 열기 SplitButton(1)을 우선 선택하고, 대화상자 종료와 전경 변화까지 확인합니다.
+- raw 좌표/키 행동은 기본 light 검증, 라벨/요소/폼은 full 검증을 사용합니다.
+- `file_search` 명령 추가: Everything이 설치·실행 중이면 공식 ES CLI(동봉, 라이선스 포함)로 IPC 검색하고, 없으면 허용 루트 내 제한 폴더 검색으로 폴백합니다. Everything 자체는 몰래 설치하지 않으며, 모니터 GUI에서 연동 상태와 범위를 제어할 수 있습니다.

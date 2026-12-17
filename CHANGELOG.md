@@ -1,5 +1,15 @@
 # Muse PC Control 변경 기록
 
+## Rust 1.0.4 (2026-12-17)
+
+- 이름/AutomationId 찾기와 wait_label에 Windows UI Automation 조건 검색(targeted FindAll)을 우선 적용하고, 실패·모호·부분 일치·OCR 필요 시 기존 스냅샷으로 폴백. find/wait_label/action 응답에 search_mode 표시
+- label/element/raw/sequence 행동 직전 expected_foreground_title/process_id/window_id 가드 검증. 관찰 기반 행동은 관찰한 전경 창 ID를 기본 가드로 사용
+- file_dialog가 파일 이름 Edit(automation_id=1148)과 열기 SplitButton(automation_id=1, 열기(O))를 우선 선택하고 검색창·파일 형식 ComboBox(1136)·DropDown을 제외. 클릭 뒤 대화상자 종료와 전경 변화 확인
+- sequence raw 좌표/키 행동 기본 verify_level=light, label/element/form은 full 유지. verify=true 호환 유지, verify_level=none/light/full 명시 가능
+- file_search 명령 추가: Everything 공식 ES CLI/IPC 우선, 없으면 허용 루트 제한 폴더 검색 폴백. 확장자·루트·최대 결과·최근/이름/크기 정렬·정확 파일명 우선, 민감 경로 제외, 감사 로그에는 쿼리 해시/길이만 기록. 공식 ES 1.1.1.40 x64를 무수정 동봉(라이선스 포함)해 Everything만 설치돼 있으면 IPC가 바로 동작하고, Everything 자체는 몰래 설치하지 않음
+- 모니터 GUI 파일검색 연동 상태·제공자·범위/제외 폴더·켜기/끄기·테스트 검색·Everything 공식 설치 안내 표시. Everything은 몰래 설치하지 않음
+- hello/status/heartbeat에 file_search capability와 provider 상태 노출
+
 ## Rust 1.0.3 (2026-12-17)
 
 - GitHub Releases 자동 업데이트: GUI 현재/최신 버전, 확인, on/off, stable/beta 채널

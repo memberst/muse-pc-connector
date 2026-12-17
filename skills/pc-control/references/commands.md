@@ -4,12 +4,12 @@
 
 - `observe`: UI 요소, OCR 텍스트, 관찰 ID, 요소 번호를 한 번에 받습니다. 이미지보다 먼저 씁니다.
 - `frame`: 변경 타일 JPEG를 받습니다. 캔버스 화면(CAD·문서 배치) 판단에 씁니다.
-- `find`, `wait_label`, `extract`, `dialog_state`: 라벨 검색과 대기, 구조 추출.
+- `find`, `wait_label`, `extract`, `dialog_state`: 라벨 검색과 대기, 구조 추출. 이름/AutomationId 정확 검색은 targeted UIA를 먼저 쓰고 `search_mode`로 경로를 알려줍니다.
 - 관찰은 30초 뒤 만료됩니다. 오래된 관찰 ID로 행동하면 거부됩니다.
 
 ## 입력·창
 
-- `action`: 이동·클릭·스크롤·타이핑·키 조합. 라벨/요소 번호 우선, 좌표는 마지막 수단.
+- `action`: 이동·클릭·스크롤·타이핑·키 조합. 라벨/요소 번호 우선, 좌표는 마지막 수단. `expected_foreground_title`, `expected_foreground_process_id`, `expected_foreground_window_id` 가드를 주면 입력 직전 전경 창이 다를 때 실행하지 않습니다. `verify_level`은 `none`/`light`/`full`이며 기존 `verify=true`는 full입니다.
 - `open_app`: 앱 이름(`name` 또는 `app`)으로 실행. 시작 메뉴 바로가기를 찾습니다.
 - `activate_window`, `window_layout`, `list_windows`: 창 활성화와 배치.
 - `form_fill`, `file_dialog`, `inspect_menu`: 폼 입력과 대화상자 처리.
@@ -23,6 +23,8 @@
 
 ## 파일
 
+- `file_search`: 파일명 검색. Everything ES/IPC가 응답하면 Everything을, 아니면 허용 루트 제한 폴더 검색을 씁니다. `query`, `extensions`, `roots`, `max_results`, `sort=recent|name|size|path`, `exact_filename_priority`를 지원합니다. 결과에는 이름·전체 경로·크기·수정 시각이 들어갑니다.
+- `file_search_status`: Everything 연결/미설치/IPC 상태와 현재 제공자를 확인합니다.
 - `file_stat`, `file_download`, `file_upload_begin/chunk/commit/abort`: 청크 전송, SHA-256 검증, 백업 후 원자 교체.
 
 ## 터미널

@@ -7,6 +7,8 @@
 - 라이선스: [MIT](LICENSE)
 - 상태: 주변 사용자 테스트 단계
 
+> AI 에이전트에게: 설치 안내뿐 아니라 스킬 검색·적용, 부족한 스킬 발견 시 증거와 함께 이슈/PR 제안이 가능합니다. 먼저 [AGENTS.md](AGENTS.md), [skills/index.json](skills/index.json), [CONTRIBUTING.md](CONTRIBUTING.md)를 읽으세요. main 직접 수정 금지, 비밀정보 금지, 성공 증거와 실패 사례 필수.
+
 ## AI용 빠른 시작
 
 다른 AI가 이 페이지를 보고 사용자의 설치를 안내할 때는 아래 순서를 그대로 따르세요. 설치 파일 실행, SmartScreen/UAC 확인, Tailscale 로그인, 승인 코드 확인은 **사용자 본인**이 해야 합니다. AI는 링크와 확인 항목을 제시하고, 사용자가 붙여넣은 연결 정보로 페어링과 검증만 수행하세요.
